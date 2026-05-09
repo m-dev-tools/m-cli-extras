@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "m-cli-extras"
+version = "0.1.0"
+description = "Out-of-tree subcommands for m-cli — niche utilities ('corpus-stats' to start) registered via the m_cli.plugins entry-point group."
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [{ name = "Rafael Richards" }]
+license = { text = "AGPL-3.0" }
+keywords = ["mumps", "m", "yottadb", "m-cli", "plugins"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Topic :: Software Development",
+]
+dependencies = [
+    "m-cli",
+]
+
+[project.entry-points."m_cli.plugins"]
+# Each line registers one out-of-tree subcommand. The value is the
+# `register(subparsers)` callable; m-cli walks this group at startup.
+# See m-cli/docs/plugin-development.md for the contract.
+corpus-stats = "m_cli_extras.corpus_stats.cli:register"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov",
+    "ruff",
+    "mypy",
+]
+
+[tool.uv.sources]
+# Sibling-checkout install for development. Once m-cli ships wheels of
+# its own (today it ships from git only — see m-cli's RELEASE.md),
+# switch this to a tagged release URL the same way m-cli pins
+# tree-sitter-m.
+m-cli = { path = "../m-cli", editable = true }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+
+[tool.coverage.run]
+source = ["src"]
+
+[tool.coverage.report]
+fail_under = 70
+show_missing = true
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = false
+ignore_missing_imports = true

@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+
+      - name: Clone tree-sitter-m as sibling (m-cli's transitive dep)
+        # m-cli's pyproject.toml URL-pins tree-sitter-m wheels for
+        # released versions, but for a path-dep install of m-cli (the
+        # current m-cli-extras dev-install model), we still want the
+        # sibling checkout available so editable installs resolve.
+        run: git clone --depth=1 https://github.com/m-dev-tools/tree-sitter-m ../tree-sitter-m
+
+      - name: Clone m-cli as sibling
+        # `tool.uv.sources.m-cli = { path = "../m-cli", editable = true }`
+        # in pyproject.toml; this step provides that sibling.
+        run: git clone --depth=1 https://github.com/m-dev-tools/m-cli ../m-cli
+
+      - name: Clone m-standard as sibling (m-cli reads its TSVs at runtime)
+        run: git clone --depth=1 https://github.com/m-dev-tools/m-standard ../m-standard
+
+      - name: Install dependencies
+        run: uv sync --extra dev
+
+      - name: Lint
+        run: uv run ruff check src/ tests/
+
+      - name: Type check
+        run: uv run mypy src/
+
+      - name: Test
+        run: uv run pytest --cov --cov-report=term-missing
