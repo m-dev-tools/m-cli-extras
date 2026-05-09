@@ -10,7 +10,6 @@ import pytest
 
 from m_cli_extras.corpus_stats.cli import corpus_stats_command, register
 
-
 # ── register() — plugin contract ──────────────────────────────────────
 
 
