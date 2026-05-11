@@ -1,0 +1,10 @@
+{
+  "plugins": [
+    {
+      "module": "m_cli_extras.corpus_stats.cli:register",
+      "name": "corpus-stats",
+      "registered_by": "m_cli.plugins"
+    }
+  ],
+  "schema_version": "1"
+}
