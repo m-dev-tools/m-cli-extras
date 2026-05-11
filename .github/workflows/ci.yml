@@ -17,6 +17,20 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Manifest drift gate
+        # Engine-free Phase-0 gate. Regenerates dist/plugins.json from
+        # pyproject.toml's entry-point table and asserts no diff, then
+        # validates dist/repo.meta.json shape + that exposes.* paths
+        # resolve on disk. Runs BEFORE tests so a broken manifest fails
+        # fast (no need to spin up the uv install + sibling clones).
+        run: make check-manifest
+
+      - name: docs/ prose-only gate
+        # Cross-repo guardrail: docs/ holds only human-readable prose.
+        # This repo has no docs/ today; the gate is trivially green
+        # unless someone adds a non-prose file under a future docs/.
+        run: make check-docs-prose
+
       - name: Clone tree-sitter-m as sibling (m-cli's transitive dep)
         # m-cli's pyproject.toml URL-pins tree-sitter-m wheels for
         # released versions, but for a path-dep install of m-cli (the

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://raw.githubusercontent.com/m-dev-tools/.github/main/profile/repo.meta.schema.json",
+  "id": "tool:m-cli-extras",
+  "repo": "https://github.com/m-dev-tools/m-cli-extras",
+  "role": "Out-of-tree m-cli plugins — niche subcommands registered via the m_cli.plugins entry-point group",
+  "language": ["python"],
+  "license": "AGPL-3.0",
+  "agent_instructions": "AGENTS.md",
+  "verified_on": "2026-05-10",
+  "exposes": {
+    "plugins":        "dist/plugins.json",
+    "pyproject_toml": "pyproject.toml"
+  },
+  "consumes": ["tool:m-cli"],
+  "verification_commands": ["make manifest", "make check-manifest", "make test"],
+  "status": "active"
+}

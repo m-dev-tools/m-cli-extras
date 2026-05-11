@@ -6,7 +6,11 @@ __pycache__/
 *.egg
 .eggs/
 build/
-dist/
+dist/*
+# Phase-0 contract artifacts: org catalog fetches these by raw URL;
+# track them despite the broader dist/ ignore above.
+!dist/repo.meta.json
+!dist/plugins.json
 
 # uv / venv
 .venv/
